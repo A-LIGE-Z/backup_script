@@ -1,0 +1,10 @@
+.gradle/
+.idea/
+build/
+app/build/
+app/src/main/jniLibs/
+rust/backup_native/target/
+outputs/
+work/
+*.iml
+local.properties

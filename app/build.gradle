@@ -1,0 +1,34 @@
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+}
+
+android {
+    namespace "com.yawasau.backupscript"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.yawasau.backupscript"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "0.1.0"
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+tasks.register("cargoBuild", Exec) {
+    workingDir file("../rust/backup_native")
+    commandLine "cargo", "ndk",
+            "-t", "arm64-v8a",
+            "-t", "armeabi-v7a",
+            "-o", file("src/main/jniLibs").absolutePath,
+            "build", "--release"
+}
+
+tasks.matching { it.name == "preBuild" }.configureEach {
+    dependsOn "cargoBuild"
+}
