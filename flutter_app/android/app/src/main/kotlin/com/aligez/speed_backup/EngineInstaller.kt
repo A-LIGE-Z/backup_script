@@ -58,7 +58,7 @@ class EngineInstaller(private val context: Context) {
         // Bump this whenever the asset-copy behavior changes so an installed
         // app refreshes its private engine even when the marketing version
         // code has not changed yet.
-        private const val INSTALLER_FORMAT_VERSION = 2
+        private const val INSTALLER_FORMAT_VERSION = 3
         private val TEXT_EXTENSIONS = setOf("conf", "json", "sh")
         private val TEXT_ASSET_NAMES = setOf("Device_List")
     }

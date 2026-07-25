@@ -78,10 +78,7 @@ void main() {
     expect(AppScope.of(appContext).task.message, '正在备份示例应用');
 
     final history = find.byKey(const ValueKey('tasks-action'));
-    await tester.drag(
-      find.byType(CustomScrollView),
-      const Offset(0, -1600),
-    );
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -1600));
     await tester.pumpAndSettle();
     await tester.tap(history);
     await tester.pump();

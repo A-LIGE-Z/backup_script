@@ -124,12 +124,12 @@ name, branding, and assets are not copied.
 - `flutter build apk --release`: succeeds with a project-specific RSA 4096
   certificate and APK Signature Scheme v3.
 - Release APK SHA-256:
-  `1A21B410BDC624556F203D6ED55225B92946E24ADBDE68926F5CBFE0588C98A3`.
+  `6278BAD621B559BB29FC86628840B2686B0B7BDF2988405FDBE8F699F1753FD1`.
 - APK metadata confirms min SDK 35, target/compile SDK 37, and arm64-v8a,
   armeabi-v7a, and x86_64 native code.
 - The packaged engine configuration contains empty WebDAV/SMB password fields.
 - On API 37, an upgrade from the pre-fix release refreshed the private engine
-  marker from `1` to `1-2`; the extracted shell entry point contains LF line
+  marker from `1` to `1-3`; the extracted shell entry point contains LF line
   endings and the no-Root task path terminates cleanly without an app crash.
 - Debug APK: `flutter_app/build/app/outputs/flutter-apk/app-debug.apk`.
 - Release APK: `flutter_app/build/app/outputs/flutter-apk/app-release.apk`.

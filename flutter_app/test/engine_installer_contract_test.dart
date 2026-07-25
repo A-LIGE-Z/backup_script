@@ -12,5 +12,6 @@ void main() {
     expect(source, contains('.replace(\'\\r\', \'\\n\')'));
     expect(source, contains('TEXT_EXTENSIONS'));
     expect(source, contains('INSTALLER_FORMAT_VERSION'));
+    expect(source, contains('private const val INSTALLER_FORMAT_VERSION = 3'));
   });
 }
