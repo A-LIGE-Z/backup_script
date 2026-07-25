@@ -3783,6 +3783,14 @@ nskg=1
 # 從 GitHub Release API 取得腳本最新版本號
 # 透過 CDN (ghfast / cloudflare worker) 加速避免被牆
 get_version() {
+	# App/API callers must never block on a volume-key or stdin prompt. The
+	# first option is the engine's historical default; terminal callers leave
+	# SPEEDBACKUP_NONINTERACTIVE unset and retain the original prompt behavior.
+	if [[ ${SPEEDBACKUP_NONINTERACTIVE:-0} = 1 ]]; then
+		[[ $Select_user = true ]] && branch="$1" || branch=true
+		echoRgb "$1" "1"
+		return 0
+	fi
 	# keyboard_input=1 時改用鍵盤輸入 (輸入1=$1, 0=$2), 否則維持音量鍵
 	if [[ $keyboard_input = 1 ]]; then
 		echoRgb "請輸入選項: 1=$1  0=$2" "2"
@@ -15764,7 +15772,11 @@ wifi() {
 # ======================================================
 # 主選單入口
 # ======================================================
-if [[ $0 = *backup.sh ]]; then
+if [[ ${SPEEDBACKUP_API_MODE:-0} = 1 && ${SPEEDBACKUP_ENTRY_MODE:-} = api ]]; then
+	# Flutter/API callers source this file to reuse the existing engine functions.
+	# Interactive entry points remain unchanged when API mode is not enabled.
+	:
+elif [[ $0 = *backup.sh ]]; then
 	start=backup
 elif [[ $0 = *upload.sh ]]; then
 	# upload.sh 位於 Backup_zstd_X/<app>/upload.sh
@@ -15775,6 +15787,12 @@ elif [[ $0 = *upload.sh ]]; then
 	start="single_upload \"$_upload_app\""
 else
 	[[ $0 = *recover.sh ]] && start=Restore
+fi
+# The normal Flutter bridge sources this file as a library. Return before the
+# legacy menu; restore.sh deliberately uses a different entry mode and still
+# reaches the original Restore entry point below.
+if [[ ${SPEEDBACKUP_API_MODE:-0} = 1 && ${SPEEDBACKUP_ENTRY_MODE:-} = api ]]; then
+	return 0 2>/dev/null || exit 0
 fi
 if [[ $start != "" ]]; then
 	# 單獨入口由入口主線等待工作完成後統一 final 打包。

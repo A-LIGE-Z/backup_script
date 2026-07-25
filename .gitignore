@@ -4,3 +4,4 @@ C/uidexec.c
 tools/unixsock
 tools/filewatch
 tools/procwait
+/dist/
